@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emotion Detector 🇮🇩</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="shine-bg"></div>
+
+  <div class="slides-container" id="slidesContainer">
+    <!-- Slide 1: Input -->
+    <div class="slide" id="slide1">
+      <div class="container">
+        <h1>💙 Emotion Detector Indonesia</h1>
+        <p>Masukkan kalimat Bahasa Indonesia untuk melihat analisis 12 emosi secara real-time.</p>
+
+        <textarea id="inputText" placeholder="Contoh: Aku senang sekali hari ini!"></textarea>
+        <button id="predictBtn">🔍 Prediksi Emosi</button>
+      </div>
+    </div>
+
+    <!-- Slide 2: Results Overview -->
+    <div class="slide" id="slide2">
+      <div class="container">
+        <h1>💙 Hasil Analisis Emosi</h1>
+        
+        <div id="resultBox">
+          <div id="emojiDisplay">😐</div>
+          <h2 id="predictedEmotion">...</h2>
+
+          <h3>Top 3 Emosi</h3>
+          <div id="topEmotions"></div>
+
+          <h3>Ringkasan Probabilitas</h3>
+          <div id="probabilitySummary"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Detailed Probabilities -->
+    <div class="slide" id="slide3">
+      <div class="container">
+        <h1>📊 Detail Probabilitas 12 Emosi</h1>
+        
+        <div class="probability-grid" id="probabilityGrid"></div>
+        
+        <h3>Perbandingan Visual</h3>
+        <canvas id="comparisonChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Slide 4: Bar & Donut Charts -->
+    <div class="slide" id="slide4">
+      <div class="container">
+        <h1>📈 Chart Analisis Emosi</h1>
+        
+        <div class="charts-container">
+          <div class="chart-wrapper">
+            <h3>Bar Chart Semua 12 Emosi</h3>
+            <canvas id="barChart"></canvas>
+          </div>
+          
+          <div class="chart-wrapper">
+            <h3>Donut Chart</h3>
+            <canvas id="donutChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Radar & Heatmap -->
+    <div class="slide" id="slide5">
+      <div class="container">
+        <h1>🎯 Radar & Heatmap Analysis</h1>
+        
+        <div class="charts-container">
+          <div class="chart-wrapper">
+            <h3>Radar Chart</h3>
+            <canvas id="radarChart"></canvas>
+          </div>
+          
+          <div class="chart-wrapper">
+            <h3>Probabilitas Heatmap</h3>
+            <canvas id="heatmapChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Circle & Progress Charts -->
+    <div class="slide" id="slide6">
+      <div class="container">
+        <h1>🔍 Visualisasi Lanjutan</h1>
+        
+        <div class="charts-container">
+          <div class="chart-wrapper">
+            <h3>Lingkaran Emosi Dominan</h3>
+            <canvas id="circleChart"></canvas>
+          </div>
+          
+          <div class="chart-wrapper">
+            <h3>Progress Bars Emosi</h3>
+            <div id="progressBars"></div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>📋 Ringkasan Analisis</h3>
+          <div id="analysisSummary"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-indicator">
+    <div class="indicator active" data-slide="0"></div>
+    <div class="indicator" data-slide="1"></div>
+    <div class="indicator" data-slide="2"></div>
+    <div class="indicator" data-slide="3"></div>
+    <div class="indicator" data-slide="4"></div>
+    <div class="indicator" data-slide="5"></div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn" id="prevBtn"><i class="fas fa-arrow-left"></i></button>
+    <button class="nav-btn" id="nextBtn"><i class="fas fa-arrow-right"></i></button>
+  </div>
+
+  <footer>
+    💡 Powered by IndoBERT + Lexicon Hybrid | Visual by Chart.js
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
